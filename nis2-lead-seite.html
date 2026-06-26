@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIS2-Standortbestimmung für IT-Dienstleister & KMU</title>
+<meta name="description" content="In 2 Minuten herausfinden, wo Ihr Unternehmen bei der Informationssicherheit steht. Kostenlose Erstberatung mit einem Fachexperten.">
+<style>
+  :root {
+    --ink: #16202e;
+    --ink-soft: #44525f;
+    --paper: #f7f5f0;
+    --line: #e2ddd2;
+    --signal: #1f6f54;       /* tiefes Tannengrün – Sicherheit, ruhig, nicht alarmistisch */
+    --signal-soft: #e7f0eb;
+    --warn: #b4541f;          /* gebranntes Orange für Lücken */
+    --warn-soft: #f6e9e0;
+    --gold: #b08828;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Georgia", "Times New Roman", serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sans { font-family: "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+
+  /* Kopf */
+  header {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+    background: var(--paper);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .head-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { font-weight: 700; font-size: 17px; letter-spacing: -0.3px; }
+  .brand span { color: var(--signal); }
+  .head-cta {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px; font-weight: 600;
+    background: var(--ink); color: #fff;
+    padding: 9px 16px; border-radius: 6px;
+    text-decoration: none;
+  }
+
+  /* Hero */
+  .hero { padding: 62px 0 40px; }
+  .eyebrow {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--signal); font-weight: 700; margin-bottom: 18px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--signal); display: inline-block; }
+  h1 {
+    font-size: clamp(30px, 6vw, 46px);
+    line-height: 1.12; letter-spacing: -1px; font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .lead {
+    font-size: 19px; color: var(--ink-soft); max-width: 600px; margin-bottom: 30px;
+  }
+  .hero-points {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px; color: var(--ink-soft);
+    display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 34px;
+  }
+  .hero-points span { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-points span::before { content: "✓"; color: var(--signal); font-weight: 700; }
+  .btn-primary {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    display: inline-block; font-size: 16px; font-weight: 600;
+    background: var(--signal); color: #fff; text-decoration: none;
+    padding: 15px 30px; border-radius: 7px; border: none; cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-primary:hover { background: #185a44; }
+  .hero-note { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; color: var(--ink-soft); margin-top: 14px; }
+
+  /* Problem-Abschnitt */
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  .kicker {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--ink-soft); font-weight: 700; margin-bottom: 14px;
+  }
+  h2 { font-size: clamp(23px, 4vw, 30px); line-height: 1.2; letter-spacing: -0.5px; margin-bottom: 18px; }
+  p.body { font-size: 17px; color: var(--ink-soft); margin-bottom: 16px; }
+
+  /* Check / Quiz */
+  .quiz-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 32px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .progress-row { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; color: var(--ink-soft); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .progress-track { height: 5px; background: var(--line); border-radius: 3px; margin-bottom: 26px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--signal); width: 0%; transition: width .3s; }
+  .q-text { font-size: 21px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.3px; }
+  .q-help { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; color: var(--ink-soft); margin-bottom: 22px; }
+  .answers { display: flex; flex-direction: column; gap: 11px; }
+  .answer {
+    font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px; text-align: left;
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: 8px;
+    padding: 15px 18px; cursor: pointer; transition: all .12s; color: var(--ink);
+  }
+  .answer:hover { border-color: var(--signal); background: var(--signal-soft); }
+
+  /* Ergebnis */
+  .result { display: none; }
+  .result.show { display: block; }
+  .score-badge {
+    display: inline-block; font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+    padding: 7px 15px; border-radius: 20px; margin-bottom: 18px;
+  }
+  .result h3 { font-size: 26px; letter-spacing: -0.5px; margin-bottom: 14px; line-height: 1.25; }
+  .gap-list { font-family: "Helvetica Neue", Arial, sans-serif; margin: 22px 0; display: flex; flex-direction: column; gap: 10px; }
+  .gap-item { font-size: 15px; display: flex; gap: 11px; align-items: flex-start; padding: 13px 16px; background: var(--warn-soft); border-radius: 8px; }
+  .gap-item.ok { background: var(--signal-soft); }
+  .gap-mark { font-weight: 700; color: var(--warn); flex-shrink: 0; }
+  .gap-item.ok .gap-mark { color: var(--signal); }
+  .result-cta { margin-top: 28px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .restart { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; color: var(--ink-soft); background: none; border: none; cursor: pointer; text-decoration: underline; margin-top: 14px; }
+
+  /* Qualifikation */
+  .quali-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 6px; }
+  .quali-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .quali-card .t { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .quali-card .d { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; color: var(--ink-soft); }
+  @media (max-width: 560px){ .quali-grid { grid-template-columns: 1fr; } }
+
+  /* Leistung */
+  .deliver { display: flex; flex-direction: column; gap: 0; margin-top: 8px; }
+  .deliver-row { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .deliver-row:last-child { border-bottom: none; }
+  .deliver-num { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; font-weight: 700; color: var(--signal); width: 28px; flex-shrink: 0; }
+  .deliver-txt .dt { font-weight: 700; font-size: 16px; }
+  .deliver-txt .dd { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; color: var(--ink-soft); }
+
+  /* Calendly Abschnitt */
+  #termin { background: var(--ink); color: var(--paper); border-radius: 0; }
+  #termin h2 { color: #fff; }
+  #termin .body { color: #c6cdd5; }
+  .calendly-inline-widget { background: #fff; border-radius: 12px; overflow: hidden; margin-top: 24px; min-height: 630px; }
+
+  /* FAQ */
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  summary { font-weight: 700; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--signal); font-weight: 400; font-size: 22px; }
+  details[open] summary::after { content: "–"; }
+  details p { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px; color: var(--ink-soft); margin-top: 12px; }
+
+  /* Footer */
+  footer { background: #11192340; border-top: 1px solid var(--line); padding: 40px 0; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; color: var(--ink-soft); }
+  footer a { color: var(--ink-soft); }
+  .foot-links { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+  .foot-links a { text-decoration: none; font-weight: 600; }
+  .disclaimer { font-size: 12px; line-height: 1.6; max-width: 620px; }
+
+  /* Rechtsseiten */
+  .legal-page { display: none; padding: 50px 0; }
+  .legal-page.show { display: block; }
+  .legal-page h2 { margin-bottom: 20px; }
+  .legal-page h3 { font-size: 18px; margin: 22px 0 8px; }
+  .legal-page p, .legal-page li { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14.5px; color: var(--ink-soft); margin-bottom: 10px; }
+  .legal-page ul { padding-left: 20px; }
+  .back-link { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; color: var(--signal); cursor: pointer; background: none; border: none; text-decoration: underline; margin-bottom: 20px; }
+  .main-content.hide { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-row">
+    <div class="brand">Altintas <span>IT-Security</span></div>
+    <a href="#termin" class="head-cta sans">Erstgespräch buchen</a>
+  </div>
+</header>
+
+<div class="main-content" id="mainContent">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">NIS2 &amp; Informationssicherheit für den Mittelstand</div>
+      <h1>Wissen Sie, ob Ihr Unternehmen bei der IT-Sicherheit nachweisfähig ist?</h1>
+      <p class="lead">Viele IT-Dienstleister und kleinere Unternehmen sind besser, als sie denken — oder schlechter. Finden Sie in 2 Minuten heraus, wo Sie wirklich stehen. Ohne Fachjargon, ohne Verpflichtung.</p>
+      <div class="hero-points sans">
+        <span>5 Fragen, 2 Minuten</span>
+        <span>Sofort-Einschätzung</span>
+        <span>Kostenloses Erstgespräch</span>
+      </div>
+      <a href="#check" class="btn-primary sans">Standortbestimmung starten</a>
+      <p class="hero-note sans">Keine Rechtsberatung. Eine ehrliche erste Einordnung von einem Fachmann.</p>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section>
+    <div class="wrap">
+      <div class="kicker sans">Warum das gerade jetzt zählt</div>
+      <h2>NIS2 nimmt die Geschäftsleitung persönlich in die Pflicht — viele wissen das nicht.</h2>
+      <p class="body">Seit Ende 2025 gelten in Deutschland mit dem novellierten BSI-Gesetz deutlich verschärfte Anforderungen an die Informationssicherheit. Betroffen sind weit mehr Unternehmen, als die meisten annehmen — und besonders IT-Dienstleister, die von ihren eigenen Kunden zunehmend nach Sicherheitsnachweisen gefragt werden.</p>
+      <p class="body">Das Problem ist selten der böse Wille. Es ist fehlende Struktur: keine Leitlinie, kein dokumentierter Notfallprozess, kein getestetes Backup, keine Übersicht über kritische Dienstleister. Im Ernstfall — oder bei der nächsten Kundenanfrage — steht man dann ohne Nachweise da.</p>
+    </div>
+  </section>
+
+  <!-- CHECK -->
+  <section id="check">
+    <div class="wrap">
+      <div class="kicker sans">Die Standortbestimmung</div>
+      <h2>Fünf ehrliche Fragen.</h2>
+      <p class="body" style="margin-bottom:28px;">Antworten Sie spontan. Es geht nicht um richtig oder falsch, sondern um eine realistische Einschätzung Ihrer aktuellen Nachweislage.</p>
+
+      <div class="quiz-card">
+        <!-- Fragen -->
+        <div id="quizArea">
+          <div class="progress-row sans"><span id="qCounter">Frage 1 von 5</span><span id="qPercent">0 %</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="q-text" id="qText"></div>
+          <div class="q-help sans" id="qHelp"></div>
+          <div class="answers" id="answers"></div>
+        </div>
+
+        <!-- Ergebnis -->
+        <div class="result" id="result">
+          <div class="score-badge" id="scoreBadge"></div>
+          <h3 id="resultTitle"></h3>
+          <p class="body" id="resultText" style="font-size:16px;"></p>
+          <div class="gap-list" id="gapList"></div>
+          <div class="result-cta">
+            <p class="body" style="font-size:16px; margin-bottom:18px;" id="ctaText"></p>
+            <a href="#termin" class="btn-primary sans">Kostenloses Erstgespräch vereinbaren</a>
+            <br><button class="restart sans" onclick="restartQuiz()">Check erneut starten</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALIFIKATION -->
+  <section>
+    <div class="wrap">
+      <div class="kicker sans">Wer hinter dieser Beratung steht</div>
+      <h2>Fachlich fundiert — nicht aus dem Lehrbuch, sondern aus der Praxis.</h2>
+      <p class="body">Mein Schwerpunkt liegt auf Informationssicherheitsmanagement, dem Aufbau prüffähiger Nachweise und der Risiko- und Asset-Struktur — genau den Themen, an denen es im Mittelstand am häufigsten fehlt.</p>
+      <div class="quali-grid">
+        <div class="quali-card">
+          <div class="t sans">Studium Cyber Security Management</div>
+          <div class="d sans">Fundierte Ausbildung in ISMS, ISO 27001/27002, BSI IT-Grundschutz, Risikoanalyse und KRITIS.</div>
+        </div>
+        <div class="quali-card">
+          <div class="t sans">BSI IT-Grundschutz-Praktiker</div>
+          <div class="d sans">Zertifiziert in der methodischen Umsetzung des BSI-Grundschutzes — der Grundlage deutscher Informationssicherheit.</div>
+        </div>
+        <div class="quali-card">
+          <div class="t sans">Praxis in KRITIS-Umfeld</div>
+          <div class="d sans">Berufliche Erfahrung u. a. bei einem kommunalen Versorger und einer Wirtschaftskanzlei.</div>
+        </div>
+        <div class="quali-card">
+          <div class="t sans">Fokus auf das Machbare</div>
+          <div class="d sans">Kein abstraktes Großprojekt, sondern konkrete, bezahlbare Nachweisstruktur für kleine Teams.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEISTUNG -->
+  <section>
+    <div class="wrap">
+      <div class="kicker sans">Was Sie nach dem Projekt in der Hand haben</div>
+      <h2>Aus Chaos wird ein geordneter Nachweisordner.</h2>
+      <div class="deliver">
+        <div class="deliver-row"><div class="deliver-num sans">01</div><div class="deliver-txt"><div class="dt">Informationssicherheitsleitlinie</div><div class="dd sans">Auf Ihr Unternehmen angepasst und zur Freigabe durch die Geschäftsführung vorbereitet.</div></div></div>
+        <div class="deliver-row"><div class="deliver-num sans">02</div><div class="deliver-txt"><div class="dt">Asset-Inventar</div><div class="dd sans">Strukturierte Übersicht Ihrer kritischen IT-Systeme, Cloud-Dienste und Verantwortlichkeiten.</div></div></div>
+        <div class="deliver-row"><div class="deliver-num sans">03</div><div class="deliver-txt"><div class="dt">Incident-Response-Prozess</div><div class="dd sans">Klare Melde- und Eskalationskette für den Ernstfall — verständlich für alle im Team.</div></div></div>
+        <div class="deliver-row"><div class="deliver-num sans">04</div><div class="deliver-txt"><div class="dt">Backup- &amp; Restore-Struktur</div><div class="dd sans">Dokumentation, was gesichert wird, wie oft, durch wen — inklusive Vorlage für den Restore-Test.</div></div></div>
+        <div class="deliver-row"><div class="deliver-num sans">05</div><div class="deliver-txt"><div class="dt">Lieferanten- &amp; Zugriffsübersicht</div><div class="dd sans">Liste der kritischen IT-Dienstleister mit Zugriffen und Sicherheitsnachweisen.</div></div></div>
+        <div class="deliver-row"><div class="deliver-num sans">06</div><div class="deliver-txt"><div class="dt">Priorisierter Maßnahmenplan</div><div class="dd sans">Was sofort, was in 30 Tagen, was in 90 Tagen zu tun ist — plus Management-Briefing für die Leitung.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMIN / CALENDLY -->
+  <section id="termin">
+    <div class="wrap">
+      <div class="kicker sans" style="color:#8fb9aa;">Der erste Schritt ist kostenlos</div>
+      <h2>15 Minuten, die Klarheit schaffen.</h2>
+      <p class="body">Wir gehen Ihre Situation gemeinsam durch: Wo stehen Sie, was ist dringend, was nicht. Unverbindlich und ohne Verkaufsdruck. Wenn es passt, bespreche ich, wie ich Sie konkret unterstützen kann.</p>
+      <!-- Calendly inline widget -->
+      <div class="calendly-inline-widget" data-url="https://calendly.com/DEIN-CALENDLY-LINK/erstgespraech?hide_gdpr_banner=0" style="min-width:320px;"></div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="kicker sans">Häufige Fragen</div>
+      <h2>Bevor Sie buchen.</h2>
+      <details><summary>Ist das eine Rechtsberatung?</summary><p>Nein. Ich unterstütze beim praktischen Aufbau Ihrer Sicherheitsdokumentation und Nachweise. Für rechtsverbindliche Auslegungen des BSIG oder spezifische Rechtsfragen ziehen Sie bitte eine Anwältin oder einen Anwalt hinzu — ich sage Ihnen, an welchen Stellen das sinnvoll ist.</p></details>
+      <details><summary>Garantieren Sie NIS2-Compliance?</summary><p>Eine Garantie auf Compliance kann seriös niemand geben, da die finale Bewertung von Behörden und Prüfern abhängt. Was ich liefere, ist eine strukturierte, prüffähige Grundlage, mit der Sie deutlich besser dastehen als ohne — gegenüber Kunden, Audits und Aufsicht.</p></details>
+      <details><summary>Für wen lohnt sich das besonders?</summary><p>Vor allem für kleine IT-Dienstleister, Systemhäuser und KMU ohne eigene Sicherheits- oder Compliance-Abteilung, die Struktur brauchen — sei es wegen NIS2, wegen Kundenanforderungen oder zur Vorbereitung auf ein Audit.</p></details>
+      <details><summary>Was kostet die Beratung?</summary><p>Das Erstgespräch ist kostenlos. Den Umfang und Preis eines konkreten Projekts besprechen wir transparent im Anschluss — abhängig von Ihrer Größe und Ausgangslage. Sie gehen keinerlei Verpflichtung ein.</p></details>
+    </div>
+  </section>
+
+</div><!-- /main-content -->
+
+<!-- RECHTSSEITEN -->
+<div class="legal-page wrap" id="impressum">
+  <button class="back-link" onclick="showMain()">← Zurück</button>
+  <h2>Impressum</h2>
+  <p>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)</p>
+  <h3>Diensteanbieter</h3>
+  <p>[Vor- und Nachname]<br>[Straße und Hausnummer]<br>[PLZ und Ort]<br>Deutschland</p>
+  <h3>Kontakt</h3>
+  <p>E-Mail: [deine-email@beispiel.de]<br>Telefon: [optional]</p>
+  <h3>Umsatzsteuer</h3>
+  <p>Als Kleinunternehmer im Sinne von § 19 UStG wird keine Umsatzsteuer ausgewiesen. [Anpassen, falls nicht zutreffend.]</p>
+  <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+  <p>[Vor- und Nachname], Anschrift wie oben.</p>
+  <h3>Haftung für Inhalte</h3>
+  <p>Die Inhalte dieser Seite wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden. Die Standortbestimmung liefert eine unverbindliche erste Einschätzung und stellt keine Rechtsberatung und keine offizielle Bewertung im Sinne des BSIG dar.</p>
+</div>
+
+<div class="legal-page wrap" id="datenschutz">
+  <button class="back-link" onclick="showMain()">← Zurück</button>
+  <h2>Datenschutzerklärung</h2>
+  <p>Der Schutz Ihrer Daten ist mir wichtig. Nachfolgend informiere ich Sie gemäß Art. 13 DSGVO über die Verarbeitung personenbezogener Daten auf dieser Website.</p>
+
+  <h3>Verantwortlicher</h3>
+  <p>[Vor- und Nachname], [Anschrift], [E-Mail]. (Vollständige Angaben siehe Impressum.)</p>
+
+  <h3>Die Standortbestimmung (Selbst-Check)</h3>
+  <p>Die fünf Fragen der Standortbestimmung werden ausschließlich lokal in Ihrem Browser ausgewertet. Ihre Antworten werden nicht an einen Server übertragen, nicht gespeichert und nicht mit Ihrer Person verknüpft. Es erfolgt keine Verarbeitung personenbezogener Daten durch den Check selbst.</p>
+
+  <h3>Terminbuchung über Calendly</h3>
+  <p>Für die Buchung eines Erstgesprächs wird der Dienst Calendly (Calendly LLC, USA) eingebunden. Wenn Sie einen Termin buchen, werden die von Ihnen eingegebenen Daten (z. B. Name, E-Mail-Adresse, Terminwunsch) durch Calendly verarbeitet. Dabei können Daten in die USA übertragen werden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher Maßnahmen) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an effizienter Terminvereinbarung). Informationen zum Datenschutz bei Calendly finden Sie unter calendly.com/privacy. Beim Laden des Calendly-Widgets können zudem technisch notwendige Daten (z. B. IP-Adresse) an Calendly übermittelt werden.</p>
+
+  <h3>Hosting</h3>
+  <p>Diese Website wird bei [Hosting-Anbieter, z. B. Vercel / Netlify] gehostet. Beim Aufruf der Seite werden durch den Hoster Server-Logfiles (u. a. IP-Adresse, Zeitpunkt, abgerufene Datei) verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb). [Mit dem Hoster ist ein Auftragsverarbeitungsvertrag abzuschließen.]</p>
+
+  <h3>Ihre Rechte</h3>
+  <p>Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Außerdem haben Sie das Recht, sich bei einer Aufsichtsbehörde zu beschweren.</p>
+
+  <h3>Kontaktaufnahme</h3>
+  <p>Wenn Sie mich per E-Mail kontaktieren, werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet (Art. 6 Abs. 1 lit. b bzw. f DSGVO) und nach Erledigung gelöscht, soweit keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+  <p style="margin-top:24px; font-size:13px;">Hinweis: Diese Datenschutzerklärung ist eine sorgfältig erstellte Vorlage. Für die rechtssichere finale Fassung empfiehlt sich eine Prüfung durch eine fachkundige Person, insbesondere bezüglich des eingesetzten Hosters und etwaiger weiterer Tools.</p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links sans">
+      <a onclick="showLegal('impressum')">Impressum</a>
+      <a onclick="showLegal('datenschutz')">Datenschutz</a>
+      <a href="#termin">Erstgespräch</a>
+    </div>
+    <p class="disclaimer">Altintas IT-Security · Informationssicherheit &amp; NIS2-Vorbereitung für den Mittelstand. Die auf dieser Seite angebotene Standortbestimmung liefert eine unverbindliche erste Einschätzung auf Basis Ihrer Selbstauskunft und ersetzt keine Rechtsberatung, keine Zertifizierung und keine offizielle Bewertung nach dem BSIG.</p>
+  </div>
+</footer>
+
+<script>
+const questions = [
+  {
+    text: "Gibt es bei Ihnen eine schriftliche, von der Geschäftsführung freigegebene Informationssicherheitsleitlinie?",
+    help: "Ein zentrales Grundsatzdokument, das festlegt, wie Ihr Unternehmen mit IT-Sicherheit umgeht.",
+    answers: [
+      { label: "Ja, schriftlich und freigegeben", gap: false },
+      { label: "Etwas Ähnliches, aber nicht formell freigegeben", gap: true },
+      { label: "Nein, gibt es nicht", gap: true },
+      { label: "Weiß ich nicht", gap: true },
+    ],
+    gapText: "Keine freigegebene Informationssicherheitsleitlinie",
+    okText: "Informationssicherheitsleitlinie vorhanden",
+  },
+  {
+    text: "Haben Sie einen dokumentierten Prozess, was bei einem Sicherheitsvorfall zu tun ist?",
+    help: "Eine klare Meldekette: Wer wird informiert, wer entscheidet, wie wird eskaliert.",
+    answers: [
+      { label: "Ja, schriftlich festgehalten", gap: false },
+      { label: "Wir wüssten ungefähr, was zu tun ist", gap: true },
+      { label: "Nein, keinen festen Prozess", gap: true },
+      { label: "Weiß ich nicht", gap: true },
+    ],
+    gapText: "Kein dokumentierter Incident-Response-Prozess",
+    okText: "Incident-Response-Prozess vorhanden",
+  },
+  {
+    text: "Wurde Ihre Datensicherung (Backup) schon einmal durch eine echte Wiederherstellung getestet?",
+    help: "Ein Backup ist nur dann ein Nachweis, wenn die Wiederherstellung nachweislich funktioniert.",
+    answers: [
+      { label: "Ja, getestet und dokumentiert", gap: false },
+      { label: "Wir haben Backups, aber nie einen Restore getestet", gap: true },
+      { label: "Nein bzw. unklar", gap: true },
+      { label: "Weiß ich nicht", gap: true },
+    ],
+    gapText: "Kein dokumentierter Restore-Test der Backups",
+    okText: "Backup mit getestetem Restore",
+  },
+  {
+    text: "Haben Sie eine Übersicht Ihrer kritischen IT-Dienstleister inkl. deren Zugriffe und Sicherheitsnachweise?",
+    help: "NIS2 verlangt, auch die Sicherheit der Lieferkette im Blick zu haben.",
+    answers: [
+      { label: "Ja, dokumentierte Übersicht vorhanden", gap: false },
+      { label: "Wir wissen es ungefähr, aber nicht dokumentiert", gap: true },
+      { label: "Nein, keine Übersicht", gap: true },
+      { label: "Weiß ich nicht", gap: true },
+    ],
+    gapText: "Keine dokumentierte Lieferanten-/Zugriffsübersicht",
+    okText: "Lieferantenübersicht vorhanden",
+  },
+  {
+    text: "Werden Ihre Mitarbeitenden — inklusive der Geschäftsführung — regelmäßig zu IT-Sicherheit geschult, mit Nachweis?",
+    help: "NIS2 verlangt Awareness-Schulungen und nimmt ausdrücklich auch die Leitungsebene in die Pflicht.",
+    answers: [
+      { label: "Ja, regelmäßig und mit Teilnahmenachweis", gap: false },
+      { label: "Gelegentlich, aber ohne Nachweis", gap: true },
+      { label: "Nein, keine regelmäßigen Schulungen", gap: true },
+      { label: "Weiß ich nicht", gap: true },
+    ],
+    gapText: "Keine nachweisbaren Awareness-Schulungen",
+    okText: "Regelmäßige Schulungen mit Nachweis",
+  },
+];
+
+let current = 0;
+let gaps = [];
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById("qCounter").textContent = `Frage ${current + 1} von ${questions.length}`;
+  document.getElementById("qPercent").textContent = `${Math.round((current / questions.length) * 100)} %`;
+  document.getElementById("progressFill").style.width = `${(current / questions.length) * 100}%`;
+  document.getElementById("qText").textContent = q.text;
+  document.getElementById("qHelp").textContent = q.help;
+  const answersEl = document.getElementById("answers");
+  answersEl.innerHTML = "";
+  q.answers.forEach((a) => {
+    const btn = document.createElement("button");
+    btn.className = "answer";
+    btn.textContent = a.label;
+    btn.onclick = () => selectAnswer(a, q);
+    answersEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(answer, q) {
+  if (answer.gap) gaps.push(q.gapText);
+  else gaps.push("__OK__" + q.okText);
+  current++;
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quizArea").style.display = "none";
+  const result = document.getElementById("result");
+  result.classList.add("show");
+
+  const realGaps = gaps.filter(g => !g.startsWith("__OK__"));
+  const oks = gaps.filter(g => g.startsWith("__OK__")).map(g => g.replace("__OK__", ""));
+  const gapCount = realGaps.length;
+
+  const badge = document.getElementById("scoreBadge");
+  const title = document.getElementById("resultTitle");
+  const text = document.getElementById("resultText");
+  const ctaText = document.getElementById("ctaText");
+
+  if (gapCount >= 4) {
+    badge.textContent = "Deutlicher Handlungsbedarf";
+    badge.style.background = "var(--warn-soft)"; badge.style.color = "var(--warn)";
+    title.textContent = "Bei Ihnen fehlen wesentliche Grundnachweise.";
+    text.textContent = "Auf Basis Ihrer Angaben sind mehrere zentrale Bereiche der Informationssicherheit nicht nachgewiesen. Das ist im Mittelstand normal — aber es bedeutet, dass Sie bei einer Kundenanfrage, einem Vorfall oder einer Prüfung aktuell nicht belegen könnten, dass Sie ausreichend vorgesorgt haben.";
+    ctaText.textContent = "Lassen Sie uns in einem kostenlosen Erstgespräch durchgehen, welche dieser Lücken für Sie am dringendsten sind und wie ein realistischer erster Schritt aussieht.";
+  } else if (gapCount >= 2) {
+    badge.textContent = "Solide Basis, klare Lücken";
+    badge.style.background = "var(--warn-soft)"; badge.style.color = "var(--warn)";
+    title.textContent = "Sie sind auf einem guten Weg — aber noch nicht durchgängig nachweisfähig.";
+    text.textContent = "Einiges ist bei Ihnen vorhanden, doch in mehreren Bereichen fehlen belastbare Nachweise. Genau diese Lücken sind es, die bei NIS2, Audits oder Kundenanfragen zum Problem werden — und sie lassen sich mit überschaubarem Aufwand schließen.";
+    ctaText.textContent = "In einem kostenlosen Erstgespräch ordnen wir ein, welche Lücken wirklich zählen und wie Sie sie effizient schließen.";
+  } else {
+    badge.textContent = "Gut aufgestellt";
+    badge.style.background = "var(--signal-soft)"; badge.style.color = "var(--signal)";
+    title.textContent = "Sie sind besser aufgestellt als die meisten — Feinschliff lohnt sich trotzdem.";
+    text.textContent = "Auf Basis Ihrer Angaben haben Sie die wichtigsten Grundlagen im Griff. Das ist die Ausnahme, nicht die Regel. Oft lohnt sich dann ein prüfender Blick, ob die vorhandenen Nachweise auch wirklich aktuell, vollständig und freigegeben sind.";
+    ctaText.textContent = "Wenn Sie möchten, prüfen wir in einem kostenlosen Erstgespräch, ob Ihre Nachweise einer genaueren Betrachtung standhalten.";
+  }
+
+  // Lücken-Liste
+  const gapListEl = document.getElementById("gapList");
+  gapListEl.innerHTML = "";
+  realGaps.forEach(g => {
+    const div = document.createElement("div");
+    div.className = "gap-item";
+    div.innerHTML = `<span class="gap-mark">✕</span><span>${g}</span>`;
+    gapListEl.appendChild(div);
+  });
+  oks.forEach(o => {
+    const div = document.createElement("div");
+    div.className = "gap-item ok";
+    div.innerHTML = `<span class="gap-mark">✓</span><span>${o}</span>`;
+    gapListEl.appendChild(div);
+  });
+
+  document.getElementById("qPercent").textContent = "100 %";
+}
+
+function restartQuiz() {
+  current = 0; gaps = [];
+  document.getElementById("result").classList.remove("show");
+  document.getElementById("quizArea").style.display = "block";
+  renderQuestion();
+  document.getElementById("check").scrollIntoView({ behavior: "smooth" });
+}
+
+// Rechtsseiten
+function showLegal(id) {
+  document.getElementById("mainContent").classList.add("hide");
+  document.querySelectorAll(".legal-page").forEach(p => p.classList.remove("show"));
+  document.getElementById(id).classList.add("show");
+  window.scrollTo(0, 0);
+}
+function showMain() {
+  document.querySelectorAll(".legal-page").forEach(p => p.classList.remove("show"));
+  document.getElementById("mainContent").classList.remove("hide");
+  window.scrollTo(0, 0);
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>
